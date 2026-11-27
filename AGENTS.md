@@ -210,9 +210,15 @@ ACST MixAMC WR2.8 (×24) with a 730–830 MHz IF into the scope.
 - Tags mark safe rollback points: `pre-gui-rework-2026-10-14`,
   `pre-review-fixes-2026-11-16`.
 - **State at handover (2026-11-27):** `review-fixes-2026-11-16` is the most
-  complete branch. It contains `main` and `mixer-lo-characterization` plus
-  22 commits of review fixes, and it is pushed. It has **not been merged into
-  `main`**; that is the next git step, for the user to decide.
+  complete branch, and it is pushed. Beyond `main` it holds two kinds of
+  work:
+  - 14 commits of July–October bench and feature work (coherent averaging,
+    GUI rework, phase cycling), which came in via `mixer-lo-characterization`
+    and were never merged into `main`.
+  - 8 commits from the 2026-11-16 code review (LABBOOK 29).
+
+  It has **not been merged into `main`**; that is the next git step, for the
+  user to decide.
 
 ## Open work (priority order as last discussed)
 
