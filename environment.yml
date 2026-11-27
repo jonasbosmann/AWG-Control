@@ -1,0 +1,26 @@
+# Direct dependencies of this repo -- what the code imports, not a full
+# package dump. The lab env "awg" has many more packages (Spyder, Jupyter,
+# ...); they are not needed here.
+#
+# Versions are the ones the code was last run with (2026-11-27). They are
+# lower bounds, not pins: numpy 2.x and pyvisa >= 1.16 are the ones that matter.
+#
+# Recreate on a new machine:   conda env create -f environment.yml
+# Update the existing env:     conda env update -n awg -f environment.yml
+#
+# pyvisa also needs a system VISA library on the PC (NI-VISA or Keysight IO
+# Libraries, providing C:\Windows\System32\visa32.dll). awg.py, scope.py and
+# specan.py all open the default pyvisa.ResourceManager(), i.e. that system
+# library -- for the TCP-socket AWG and scope as well as the USB analyser.
+name: awg
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - numpy>=2.4
+  - scipy>=1.17
+  - matplotlib>=3.10
+  - pyvisa>=1.16
+  - pillow>=11.1        # gui.py: setup photo display
+  - pytest>=8           # tests/ (offline, no instruments needed)

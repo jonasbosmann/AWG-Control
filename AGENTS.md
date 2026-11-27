@@ -30,10 +30,15 @@ ACST MixAMC WR2.8 (×24) with a 730–830 MHz IF into the scope.
   It has Python 3.11, pyvisa 1.16.1, numpy 2.4, scipy 1.17 and matplotlib.
   The base anaconda `python` on PATH has **no pyvisa**, so nothing that imports
   `awg.py` or `scope.py` runs there.
-- Tests: `tests/` (14 tests, all offline, no instruments). The `awg` env has
-  no pytest; install it with `conda install -n awg pytest`. Alternatively, run
-  from base Python with a stub `pyvisa` module in `sys.modules`. 14/14 passed
-  on 2026-11-27.
+- `environment.yml` lists the direct dependencies; it is not a full package
+  dump. `.vscode/settings.json` selects the `awg` interpreter and pytest for
+  the editor.
+- The drivers use the system VISA library (`visa32.dll`, from NI-VISA or
+  Keysight IO Libraries) through the default `pyvisa.ResourceManager()`, for
+  every instrument.
+- Tests: `tests/` (14 tests, all offline, no instruments). Run them with
+  `C:\Users\Admin\anaconda3\envs\awg\python.exe -m pytest`. 14/14 passed in
+  the `awg` env on 2026-11-27.
   - `test_awg_builder.py` pins the `send_waveforms()` sample construction.
     It is bit-identical to the pre-refactor DUC build, which is stored in
     `tests/baseline_build.npz`.
@@ -209,16 +214,15 @@ ACST MixAMC WR2.8 (×24) with a 730–830 MHz IF into the scope.
   commit subjects that say what changed and why.
 - Tags mark safe rollback points: `pre-gui-rework-2026-10-14`,
   `pre-review-fixes-2026-11-16`.
-- **State at handover (2026-11-27):** `review-fixes-2026-11-16` is the most
-  complete branch, and it is pushed. Beyond `main` it holds two kinds of
-  work:
+- **State at handover (2026-11-27):** `main` is current. On 2026-11-27 it
+  was fast-forwarded to `review-fixes-2026-11-16`, which brought in two kinds
+  of work:
   - 14 commits of July–October bench and feature work (coherent averaging,
-    GUI rework, phase cycling), which came in via `mixer-lo-characterization`
-    and were never merged into `main`.
+    GUI rework, phase cycling), via `mixer-lo-characterization`.
   - 8 commits from the 2026-11-16 code review (LABBOOK 29).
 
-  It has **not been merged into `main`**; that is the next git step, for the
-  user to decide.
+  Both of those branches are fully contained in `main` now. Start new work
+  from `main`.
 
 ## Open work (priority order as last discussed)
 
