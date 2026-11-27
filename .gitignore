@@ -28,3 +28,6 @@ awg_level_scope/
 
 # MS Office lock files
 ~$*
+
+# Local copy of Claude Code memory notes for Antigravity (contains quotes/prices/network details; keep off the public repo)
+agent_memory/
